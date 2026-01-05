@@ -80,3 +80,4 @@ app/
     └── chromadb_client.py  # ChromaDB 클라이언트
 ```
 
+# Google-Gemini-AI-API-
