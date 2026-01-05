@@ -1,0 +1,29 @@
+# FastAPI 프레임워크
+fastapi>=0.115.0
+uvicorn[standard]>=0.27.0
+
+# Google Gemini AI
+langchain-google-genai>=2.0.0
+langgraph>=0.2.0
+google-genai>=1.0.0
+
+# LangChain 코어
+langchain>=0.3.0
+langchain-core>=0.3.0
+
+# 환경변수 관리
+python-dotenv>=1.0.0
+
+# 파일 업로드 처리
+python-multipart>=0.0.9
+
+# 비동기 지원
+aiofiles>=23.2.1
+
+# Pydantic
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# chromadb는 Python 3.14와 호환되지 않음 (onnxruntime 미지원)
+# Python 3.12 이하에서는 아래 주석 해제:
+# chromadb>=1.0.0
