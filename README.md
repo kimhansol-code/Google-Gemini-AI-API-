@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 # FastAPI + OpenAI ChatGPT 프로젝트
 
 OpenAI ChatGPT, LangChain, LangGraph를 활용한 AI 백엔드 서버입니다.
+=======
+# FastAPI + OpenAi AI 프로젝트
+
+OpenAi API, LangChain, LangGraph를 활용한 AI 백엔드 서버입니다.
+>>>>>>> cc2f880f926e647ea3c3876f6ceabbba6cd02a39
 
 ## 기능
 
@@ -29,7 +35,11 @@ copy env_example.txt .env
 ```
 
 필수 환경변수:
+<<<<<<< HEAD
 - `OPENAI_API_KEY`: OpenAI에서 발급받은 API 키
+=======
+- `OpenAi_api_KEY`: Google AI Studio에서 발급받은 Gemini API 키
+>>>>>>> cc2f880f926e647ea3c3876f6ceabbba6cd02a39
 - `SMTP_HOST`: SMTP 서버 주소
 - `SMTP_PORT`: SMTP 포트 번호
 - `SMTP_USER`: 발신 이메일 주소
