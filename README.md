@@ -1,6 +1,6 @@
-# FastAPI + Google Gemini AI 프로젝트
+# FastAPI + OpenAi AI 프로젝트
 
-Google Gemini API, LangChain, LangGraph를 활용한 AI 백엔드 서버입니다.
+OpenAi API, LangChain, LangGraph를 활용한 AI 백엔드 서버입니다.
 
 ## 기능
 
@@ -29,7 +29,7 @@ copy .env.example .env
 ```
 
 필수 환경변수:
-- `GOOGLE_API_KEY`: Google AI Studio에서 발급받은 Gemini API 키
+- `OpenAi_api_KEY`: Google AI Studio에서 발급받은 Gemini API 키
 - `SMTP_HOST`: SMTP 서버 주소
 - `SMTP_PORT`: SMTP 포트 번호
 - `SMTP_USER`: 발신 이메일 주소
