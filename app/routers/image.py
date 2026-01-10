@@ -1,16 +1,15 @@
 """
 이미지 분석 엔드포인트
-Gemini 1.5 Pro의 멀티모달 기능을 사용하여 이미지를 분석합니다.
+OpenAI GPT-4 Vision을 사용하여 이미지를 분석합니다.
 """
 
 import base64
 from fastapi import APIRouter, HTTPException, UploadFile, File, Form
 from typing import Optional
-from google.genai import types
 
 from app.models.schemas import ImageAnalysisResponse
-from app.services.gemini import get_gemini_client
-from app.config import settings
+from app.services.llm import get_openai_client
+from app.config import get_settings
 
 router = APIRouter(tags=["이미지 분석"])
 
@@ -35,7 +34,7 @@ async def analyze_image(
     """
     이미지 분석 엔드포인트
     
-    업로드된 이미지를 Gemini 1.5 Pro가 분석하여 텍스트로 설명합니다.
+    업로드된 이미지를 GPT-4 Vision이 분석하여 텍스트로 설명합니다.
     
     지원 형식: JPEG, PNG, GIF, WebP
     
@@ -66,32 +65,38 @@ async def analyze_image(
                 detail="파일 크기가 너무 큽니다. 최대 20MB까지 업로드 가능합니다."
             )
         
-        # Gemini 클라이언트 가져오기
-        client = get_gemini_client()
+        # Base64 인코딩
+        base64_image = base64.b64encode(image_data).decode('utf-8')
+        
+        # OpenAI 클라이언트 가져오기
+        client = get_openai_client()
         
         # 분석 프롬프트 구성
-        full_prompt = f"""다음 이미지를 분석해주세요.
-
-{prompt}
-
-이미지 내용을 한국어로 자세하고 명확하게 설명해주세요."""
+        full_prompt = f"{prompt}\n\n이미지 내용을 한국어로 자세하고 명확하게 설명해주세요."
         
-        # 이미지 Part 생성
-        image_part = types.Part.from_bytes(
-            data=image_data,
-            mime_type=content_type
-        )
-        
-        # Gemini 모델로 이미지 분석
-        response = client.models.generate_content(
-            model=settings.gemini_model_name,
-            contents=[full_prompt, image_part]
+        # GPT-4 Vision으로 이미지 분석
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": full_prompt},
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:{content_type};base64,{base64_image}"
+                            }
+                        }
+                    ]
+                }
+            ],
+            max_tokens=4096
         )
         
         # 응답 추출
-        if response.text:
-            description = response.text
-        else:
+        description = response.choices[0].message.content
+        if not description:
             description = "이미지 분석 결과를 생성할 수 없습니다."
         
         return ImageAnalysisResponse(
@@ -137,41 +142,44 @@ async def analyze_image_base64(
         )
     
     try:
-        # Base64 디코딩
+        # Base64 검증
         try:
-            image_data = base64.b64decode(image_base64)
+            base64.b64decode(image_base64)
         except Exception:
             raise HTTPException(
                 status_code=400,
                 detail="유효하지 않은 Base64 문자열입니다."
             )
         
-        # Gemini 클라이언트 가져오기
-        client = get_gemini_client()
+        # OpenAI 클라이언트 가져오기
+        client = get_openai_client()
         
         # 분석 프롬프트 구성
-        full_prompt = f"""다음 이미지를 분석해주세요.
-
-{prompt}
-
-이미지 내용을 한국어로 자세하고 명확하게 설명해주세요."""
+        full_prompt = f"{prompt}\n\n이미지 내용을 한국어로 자세하고 명확하게 설명해주세요."
         
-        # 이미지 Part 생성
-        image_part = types.Part.from_bytes(
-            data=image_data,
-            mime_type=mime_type
-        )
-        
-        # Gemini 모델로 이미지 분석
-        response = client.models.generate_content(
-            model=settings.gemini_model_name,
-            contents=[full_prompt, image_part]
+        # GPT-4 Vision으로 이미지 분석
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": full_prompt},
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:{mime_type};base64,{image_base64}"
+                            }
+                        }
+                    ]
+                }
+            ],
+            max_tokens=4096
         )
         
         # 응답 추출
-        if response.text:
-            description = response.text
-        else:
+        description = response.choices[0].message.content
+        if not description:
             description = "이미지 분석 결과를 생성할 수 없습니다."
         
         return {

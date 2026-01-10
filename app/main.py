@@ -18,14 +18,14 @@ async def lifespan(app: FastAPI):
     시작 시 초기화, 종료 시 정리 작업을 수행합니다.
     """
     # 시작 시 실행
-    print("=== FastAPI + Gemini AI 서버를 시작합니다 ===")
+    print("=== FastAPI + ChatGPT AI 서버를 시작합니다 ===")
     print(f"ChromaDB 경로: {settings.chroma_persist_directory}")
     
     # API 키 검증
-    if not settings.google_api_key:
-        print("[경고] GOOGLE_API_KEY가 설정되지 않았습니다!")
+    if not settings.openai_api_key:
+        print("[경고] OPENAI_API_KEY가 설정되지 않았습니다!")
     else:
-        print("[OK] Google API 키가 설정되었습니다.")
+        print("[OK] OpenAI API 키가 설정되었습니다.")
     
     yield
     
@@ -35,9 +35,9 @@ async def lifespan(app: FastAPI):
 
 # FastAPI 앱 생성
 app = FastAPI(
-    title="Gemini AI API",
+    title="ChatGPT AI API",
     description="""
-## Google Gemini AI 기반 API 서버
+## OpenAI ChatGPT 기반 API 서버
 
 LangChain과 LangGraph를 활용한 AI 백엔드입니다.
 
@@ -45,7 +45,7 @@ LangChain과 LangGraph를 활용한 AI 백엔드입니다.
 
 * **AI 채팅**: LangGraph 에이전트가 사용자 질문에 답변
 * **자동 툴 실행**: 데이터베이스 검색, 이메일 발송 자동 수행
-* **이미지 분석**: Gemini 1.5 Pro 멀티모달 기능으로 이미지 분석
+* **이미지 분석**: GPT-4 Vision으로 이미지 분석
 
 ### 사용 가능한 툴
 
@@ -79,7 +79,7 @@ async def root():
     서버 상태와 사용 가능한 엔드포인트를 반환합니다.
     """
     return {
-        "message": "Gemini AI API 서버가 실행 중입니다.",
+        "message": "ChatGPT AI API 서버가 실행 중입니다.",
         "version": "1.0.0",
         "docs": "/docs",
         "endpoints": {
@@ -105,7 +105,7 @@ async def health_check():
     """
     return {
         "status": "healthy",
-        "google_api_configured": bool(settings.google_api_key),
+        "openai_api_configured": bool(settings.openai_api_key),
         "smtp_configured": bool(settings.smtp_user and settings.smtp_password)
     }
 

@@ -15,8 +15,8 @@ load_dotenv()
 class Settings(BaseSettings):
     """애플리케이션 설정"""
     
-    # Google Gemini API 설정
-    google_api_key: str = os.getenv("GOOGLE_API_KEY", "")
+    # OpenAI API 설정
+    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
     
     # SMTP 이메일 설정
     smtp_host: str = os.getenv("SMTP_HOST", "smtp.gmail.com")
@@ -27,10 +27,10 @@ class Settings(BaseSettings):
     # ChromaDB 설정
     chroma_persist_directory: str = os.getenv("CHROMA_PERSIST_DIRECTORY", "./chroma_db")
     
-    # Gemini 모델 설정
-    gemini_model_name: str = "gemini-1.5-pro"
-    gemini_temperature: float = 0.7
-    gemini_max_tokens: int = 4096
+    # OpenAI 모델 설정
+    openai_model_name: str = "gpt-4o-mini"  # 비용 효율적인 모델
+    openai_temperature: float = 0.7
+    openai_max_tokens: int = 4096
     
     class Config:
         env_file = ".env"
@@ -45,4 +45,3 @@ def get_settings() -> Settings:
 
 # 전역 설정 객체
 settings = get_settings()
-

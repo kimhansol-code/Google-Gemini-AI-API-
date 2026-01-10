@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
 import operator
 
-from app.services.gemini import get_gemini_model
+from app.services.llm import get_chat_model
 from app.services.tools import get_tools
 
 
@@ -44,7 +44,7 @@ def should_continue(state: AgentState) -> Literal["tools", "end"]:
 
 def call_model(state: AgentState) -> dict:
     """
-    Gemini 모델을 호출하여 응답을 생성합니다.
+    GPT 모델을 호출하여 응답을 생성합니다.
     
     Args:
         state: 현재 에이전트 상태
@@ -56,18 +56,8 @@ def call_model(state: AgentState) -> dict:
     
     # 툴이 바인딩된 모델 가져오기
     tools = get_tools()
-    model = get_gemini_model()
+    model = get_chat_model()
     model_with_tools = model.bind_tools(tools)
-    
-    # 시스템 프롬프트 추가 (첫 메시지인 경우)
-    system_prompt = """당신은 도움이 되는 AI 어시스턴트입니다.
-
-사용 가능한 도구:
-1. search_database: 데이터베이스에서 정보를 검색합니다. 사용자가 정보를 찾거나 검색을 원할 때 사용하세요.
-2. send_email: 이메일을 발송합니다. 사용자가 이메일 발송을 요청할 때 사용하세요.
-
-사용자의 요청을 잘 이해하고, 필요한 경우 적절한 도구를 사용하여 작업을 수행하세요.
-도구를 사용한 후에는 결과를 사용자에게 친절하게 설명해주세요."""
     
     # 모델 호출
     response = model_with_tools.invoke(messages)
@@ -89,7 +79,7 @@ def create_agent_graph():
     LangGraph 에이전트 그래프를 생성합니다.
     
     그래프 구조:
-    1. agent: Gemini 모델이 사용자 입력을 처리
+    1. agent: GPT 모델이 사용자 입력을 처리
     2. tools: 필요시 툴 실행
     3. agent로 순환하여 툴 결과 처리
     4. 최종 응답 생성 후 종료
@@ -202,4 +192,3 @@ def run_agent_sync(user_message: str) -> dict:
         "response": response_text,
         "tool_calls": final_state.get("tool_calls_made", [])
     }
-

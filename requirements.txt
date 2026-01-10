@@ -2,10 +2,10 @@
 fastapi>=0.115.0
 uvicorn[standard]>=0.27.0
 
-# Google Gemini AI
-langchain-google-genai>=2.0.0
+# OpenAI ChatGPT
+openai>=1.0.0
+langchain-openai>=0.1.0
 langgraph>=0.2.0
-google-genai>=1.0.0
 
 # LangChain 코어
 langchain>=0.3.0

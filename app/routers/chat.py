@@ -5,6 +5,7 @@ LangGraph 에이전트를 사용한 채팅 및 DB 관리 API를 제공합니다.
 
 from fastapi import APIRouter, HTTPException
 from typing import Optional
+import traceback
 
 from app.models.schemas import (
     ChatRequest, 
@@ -34,13 +35,17 @@ async def chat(request: ChatRequest):
         ChatResponse: AI 응답 및 실행된 툴 목록
     """
     try:
+        print(f"[Chat] Received message: {request.message}")
         result = await run_agent(request.message)
+        print(f"[Chat] Result: {result}")
         
         return ChatResponse(
             response=result["response"],
             tool_calls=result["tool_calls"] if result["tool_calls"] else None
         )
     except Exception as e:
+        error_detail = traceback.format_exc()
+        print(f"[Chat Error] {error_detail}")
         raise HTTPException(
             status_code=500,
             detail=f"채팅 처리 중 오류가 발생했습니다: {str(e)}"
