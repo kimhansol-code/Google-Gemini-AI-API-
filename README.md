@@ -8,11 +8,17 @@ OpenAI ChatGPT, LangChain, LangGraph를 활용한 AI 백엔드 서버입니다.
 - **툴 자동 실행**: 필요시 데이터베이스 검색, 이메일 발송 자동 수행
 - **이미지 분석**: GPT-4 Vision으로 이미지 내용 분석
 
+## 요구사항
+
+- **Python 3.12** (권장) - ChromaDB가 Python 3.14를 지원하지 않습니다.
+
 ## 설치 방법
 
 ```bash
-# 가상환경 생성 및 활성화
-python -m venv venv
+# Python 3.12로 가상환경 생성 및 활성화
+py -3.12 -m venv venv  # Windows
+# python3.12 -m venv venv  # Linux/Mac
+
 venv\Scripts\activate  # Windows
 # source venv/bin/activate  # Linux/Mac
 
@@ -82,7 +88,7 @@ app/
 │   └── image.py         # 이미지 분석 엔드포인트
 └── db/
     ├── __init__.py
-    └── chromadb_client.py  # 인메모리 DB 클라이언트
+    └── chromadb_client.py  # ChromaDB 벡터 데이터베이스 클라이언트
 ```
 
 ## 사용된 기술
@@ -91,6 +97,7 @@ app/
 - **OpenAI GPT-4o-mini**: AI 언어 모델
 - **LangChain**: LLM 애플리케이션 프레임워크
 - **LangGraph**: 에이전트 워크플로우 관리
+- **ChromaDB**: 벡터 데이터베이스 (유사도 검색)
 - **Pydantic**: 데이터 검증
 
 ## 라이선스
